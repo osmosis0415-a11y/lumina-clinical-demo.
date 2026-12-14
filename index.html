@@ -72,14 +72,27 @@ dialog::backdrop{background:#0b2839aa}
 #capture #penLab{width:min(560px,95vw);max-width:95vw;max-height:92dvh;padding:18px}#penLab h2{margin:0;font-size:19px}#penLab canvas{width:100%;height:auto;max-height:none;display:block;touch-action:none;border:1px solid #90b7b4;border-radius:9px;margin-bottom:12px;cursor:crosshair}#penLab #pick{width:auto;max-height:42vh;max-width:100%;margin-inline:auto}#targetWord{font:inherit;border:1px solid #90b7b4;padding:10px;border-radius:8px;min-width:100px;width:55%;flex:1}#answer{background:#eff8f6;border-radius:9px;padding:10px;margin:12px 0;overflow-wrap:anywhere}#penLab details{margin-top:15px}#templates button{margin:4px;overflow-wrap:anywhere;max-width:96%}
 #capture #scanner{width:min(900px,96vw);max-width:96vw;max-height:94dvh;padding:18px}#scanner h2{margin:0}.scanGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;background:#e8eff1;padding:10px;border-radius:12px}#capture .scanGrid canvas{max-height:48vh;max-width:100%;width:auto;height:auto;cursor:default;vertical-align:middle}#capture #edges{touch-action:none;cursor:crosshair}#scanner label{margin:5px 0;padding:8px;font-size:14px}#capture .scanTools{margin-bottom:12px}#flagButtons,#chips{display:flex;gap:7px;flex-wrap:wrap;max-height:170px;overflow:auto;padding:6px 0}#capture #flagButtons button{margin:0;background:#fff1d3;color:#79490b;overflow-wrap:anywhere;max-width:100%}#capture #detailCrop{margin:10px 0;max-height:90px;cursor:default}#capture #chips canvas{height:32px;max-width:130px;vertical-align:middle;cursor:pointer}#capture #chips button{padding:6px}#capture #regionTray{background:#f1f7f6;padding:10px;border-radius:12px}#capture #surface canvas{object-fit:contain}#capture #flags{border:0;padding:8px 0}
 @media(max-width:600px){#capture #scanner{padding:12px}#capture .scanGrid canvas{max-height:31vh}.scanGrid{padding:6px;gap:6px}.scanGrid .badge{font-size:10px}#capture #scanner label{flex:1;white-space:nowrap;font-size:12px}#capture #scanner .tools{gap:4px}}
+#capture #vault{width:min(480px,94vw);max-width:94vw;max-height:92dvh}#vault h2{margin:0}.profileTop{margin-bottom:15px;font-size:14px;color:#395762}#vault input,#docDate{max-width:100%;min-width:0;font:inherit;border:1px solid #9ab9bb;padding:9px;border-radius:8px;background:white;color:inherit}#vault input{width:100%}#vault label{padding:4px 0;border:none;margin:8px 0}#vault .tools{margin-top:8px}#vaultNote{font-weight:650;color:#135a50}#matches{background:#f2f7f7;border-radius:12px;margin:10px 0;padding:10px}#inkWords{max-height:285px;overflow:auto}#inkWords>div{border-bottom:1px solid #cbdcdb;padding:6px 0;display:flex;gap:6px;flex-wrap:wrap}#capture #inkWords button{max-width:100%;font-size:13px;padding:7px;overflow-wrap:anywhere}#capture #inkWords canvas{display:block;max-width:107px;height:28px;cursor:pointer;margin:0 auto 4px}#inkPreview{overflow-wrap:anywhere;max-height:165px;overflow:auto}#capture #timeDialog{max-height:90dvh}#capture #sortedList{font-size:14px}#capture #metaNote{margin-top:15px}#docDate{flex:1}
 </style>
-<script defer src="./reader-v6.js"></script></head>
-<body data-build="2026.12.14.6">
+<script defer src="./reader-v7.js"></script></head>
+<body data-build="2026.12.14.7">
 <header><div><strong><span class="mark" aria-hidden="true">✳</span>Lumina Clinical</strong><nav><a href="#capture">Capture</a><a href="#workspace">Case review</a><a href="#development">Development</a></nav></div></header>
-<main><button id="update" hidden>New version available · Reload and clear all pages</button>
+<main><button id="update" hidden>New version available · Reload and clear pages and unsaved learning</button>
 <div id="capture" hidden>
+<div class="row profileTop"><span id="profileLabel">Temporary learning</span><button class="soft" id="profiles">Learning profiles</button></div>
+<dialog id="vault" aria-labelledby="vaultTitle">
+<div class="row"><h2 id="vaultTitle">Learning profiles</h2><button id="closeVault" class="plain">Close</button></div>
+<p class="hint">Save word shapes and correction pairs in this browser using a private passphrase. Pages and transcripts are excluded. Clearing site data erases saved profiles. Lost passphrases cannot be recovered.</p>
+<label>Profile <select id="slot"><option value="1">Profile 1</option><option value="2">Profile 2</option><option value="3">Profile 3</option></select></label>
+<p id="vaultSummary" class="hint"></p>
+<label for="secret">Passphrase · at least 12 characters</label><input id="secret" type="password" maxlength="256" autocomplete="off">
+<div id="repeatBox"><label for="repeat">Repeat passphrase for a new profile</label><input type="password" id="repeat" maxlength="256" autocomplete="off"></div>
+<p role="status" id="vaultNote"></p>
+<div class="tools"><button id="saveProfile">Save encrypted</button><button class="soft" id="unlock">Unlock</button></div>
+<div class="tools"><button id="lock" class="plain">Clear active learning</button><button id="deleteProfile" class="danger">Delete saved profile</button></div>
+<p class="hint">Save again after teaching. Clearing active learning removes examples from this tab only. The separate JSON exports are unencrypted.</p></dialog>
 <div id="begin">
-<section class="hero"><div><p class="badge">Document capture · Preview</p><h1>Start a new case</h1><p>Adjust the page edges, reduce shadows and check uncertain readings against your original.</p><button id="newCase">＋ New case</button></div>
+<section class="hero"><div><p class="badge">Document capture · Preview</p><h1>Start a new case</h1><p>Read printed text, match handwritten words against your examples and put dated pages in order.</p><button id="newCase">＋ New case</button></div>
 <svg viewBox="0 0 300 240" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="147" cy="120" r="111" fill="#194757"/>
 <g transform="rotate(12 150 120)"><rect x="96" y="30" width="135" height="182" rx="9" fill="#67b9ab"/></g>
@@ -104,23 +117,28 @@ dialog::backdrop{background:#0b2839aa}
 <button id="sample" class="plain wide">Try two sample pages</button>
 <button class="wide" id="review" disabled>Review images →</button></section>
 <section id="checkPane" hidden><h2>Check this page</h2><p class="hint">Use OCR for English print or practice matching individual handwritten words. Verify every number against the image.</p>
-<button class="soft wide" id="penOpen">Practice handwriting</button>
+<button id="readInk" class="soft wide">Match handwriting on page</button>
+<div id="matches" hidden><p class="hint" id="matchInfo" role="status"></p><div id="inkWords"></div><div id="inkActions" hidden><p class="hint">Use Edit to teach a different label. Unresolved positions appear as [?]. Check the order before adding text.</p><pre id="inkPreview"></pre><button id="acceptInk" class="wide">Append checked lines</button></div></div>
+<button class="plain wide" id="penOpen">Practice handwriting</button>
 <button id="recognize" class="wide">Read text on device</button>
 <p class="hint" id="ocrStatus" role="status"></p>
 <div id="editor" hidden><details id="flags" open><summary id="flagTitle"></summary><p class="hint">Check numbers and words with OCR scores below 80. Select a reading to compare it with the original. Scores are estimates and can miss errors.</p><div id="flagButtons"></div><canvas id="detailCrop" hidden></canvas><p class="hint" id="flagNote"></p></details><details><summary>Original reading</summary><pre id="original"></pre></details>
 <label for="revision">Reviewed text</label><textarea id="revision" rows="8" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
 <div id="suggest"></div><p class="hint">Correct a word above, then choose which changes to remember. Suggestions never apply automatically.</p>
 <div id="learn"></div></div>
-<label>Page type <select id="kind"><option>Other note</option><option>Admission note</option><option>Progress note</option><option>Operation report</option><option>Lab report</option><option>Discharge note</option></select></label>
+<p class="hint" id="metaNote"></p><label>Page type <select id="kind"><option>Other note</option><option>Admission note</option><option>Progress note</option><option>Operation report</option><option>Lab report</option><option>Discharge note</option></select></label>
+<label>Document date <input type="date" id="docDate" min="1900-01-01" max="2199-12-31"></label>
+<button class="wide plain" id="timeline">Preview date order</button>
 <button id="approve" class="wide">Mark reviewed</button><button id="finish" class="wide" disabled>Finish review</button>
 <button id="back" class="plain wide">Back to capture</button></section>
 <section id="complete" hidden><h2>Reviewed pages</h2><ol id="order"></ol><button id="saveText" class="wide">Download reviewed text</button><p>Text stays separate from the example discharge draft. Verify against the originals before reuse.</p><div class="tools"><button id="edit" class="plain">Review again</button><button id="another">New case</button></div></section>
 </div></div>
-<p class="paper"><strong>Non-sensitive documents only.</strong> Remove identifiers before selecting files. Do not use patient records or rely on this preview for clinical decisions. Lumina keeps images in this tab’s memory. Clearing the case or reloading removes page images. Approved word shapes remain until deleted or reloaded. Your camera may save its own copy.</p>
+<p class="paper"><strong>Non-sensitive documents only.</strong> Remove identifiers before selecting files. Do not use patient records or rely on this preview for clinical decisions. Lumina keeps images in this tab’s memory. Clearing the case or reloading removes page images. Learning stays in this tab unless you save a profile. Your camera may save its own copy.</p>
 <details id="dictionary"><summary id="dictLabel">Correction dictionary</summary>
-<p>Only word pairs you approve stay in this tab across cases. Never teach names or identifiers. Reload to forget them, or export a plain JSON dictionary for reuse.</p>
+<p>Only approved word pairs are kept across cases. Never teach names or identifiers. Use Learning profiles to save them encrypted, or export a plain JSON dictionary.</p>
 <div id="entries"></div><div class="tools"><button class="plain" id="saveDict">Export words</button><button class="plain" id="loadDict">Import words</button><button id="forget" class="danger">Forget all</button></div>
 <input type="file" id="dictFile" accept=".json" hidden><p id="dictNote" role="status"></p></details>
+<dialog id="timeDialog"><h2>Oldest first</h2><p>Check suggested dates before applying. Undated pages go last. Reordering reopens page review.</p><ol id="sortedList"></ol><div class="tools"><button class="plain" id="cancelTime">Cancel</button><button id="applyTime">Apply order</button></div></dialog>
 <dialog id="scanner" aria-labelledby="scanTitle"><div class="row"><h2 id="scanTitle">Adjust scan</h2><button class="plain" id="closeScan">Cancel</button></div>
 <p class="hint" id="edgeInfo"></p><div class="scanGrid"><div><div class="badge">Drag the four corners</div><canvas id="edges" aria-label="Page outline"></canvas></div>
 <div><div class="badge">Result</div><canvas id="result" aria-label="Corrected page"></canvas></div></div>
@@ -137,7 +155,7 @@ dialog::backdrop{background:#0b2839aa}
 <button id="append" hidden class="soft wide">Append to reviewed text</button>
 <label for="targetWord">Correct spelling</label><div class="tools"><input id="targetWord" placeholder="e.g. review" maxlength="32" autocorrect="off" autocomplete="off" spellcheck="false"><button id="teach">Teach word</button></div>
 <details><summary id="modelCount">My examples</summary>
-<p class="hint">Examples are stored as small word shapes in this tab across cases. Export to keep them before reloading. Treat the file as private. Import adds to this collection.</p>
+<p class="hint">Examples are stored as small word shapes in this tab across cases. Save in Learning profiles to keep them before reloading. Treat the file as private. Import adds to this collection.</p>
 <div id="templates"></div><div class="tools"><button class="plain" id="exportPen">Export</button><button class="plain" id="importPen">Import</button><button class="danger" id="forgetPen">Forget examples</button></div>
 <input hidden type="file" accept=".json" id="penFile"></details></dialog><dialog id="confirmClear"><h2>Clear these pages?</h2><p>This removes images and transcriptions. Remembered word pairs and handwriting examples remain until you delete them or reload.</p><div class="tools"><button class="plain" id="cancelClear">Cancel</button><button id="yesClear">Clear pages</button></div></dialog>
 </div><div id="workspace">
@@ -159,7 +177,7 @@ dialog::backdrop{background:#0b2839aa}
 </div>
 <div id="development" hidden>
 <div class="badge">B04 · In progress</div><h1>Development</h1>
-<p class="lead">Build 2026.12.14.6 · 14 December 2026</p>
+<p class="lead">Build 2026.12.14.7 · 14 December 2026</p>
 <div class="grid"><section><p class="badge">OCR experiment · Run 4</p><h2>Should a second reading replace the first?</h2>
 <p>Across 57 synthetic pages, automatic replacement lost 73 correct rows and added 73 numerical errors.</p>
 <table><thead><tr><th>Measure</th><th>Primary</th><th>Replacement</th></tr></thead><tbody>
@@ -168,8 +186,8 @@ dialog::backdrop{background:#0b2839aa}
 <tr><th>Numerical errors</th><td>47</td><td>120</td></tr></tbody></table>
 <p>The next test will check whether flagging disagreements helps a reviewer catch errors. Keep automatic replacement off.</p>
 <a href="https://github.com/osmosis0415-a11y/lumina-clinical-core/actions/runs/49212213507">View benchmark report ↗</a></section>
-<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p><a href="#capture">Read printed English</a> and review correction suggestions locally with Tesseract.js. Use Adjust scan for perspective correction and Find words for line and word selection. Handwriting practice uses your labeled word shapes. The benchmark shown here is a separate research engine.</p><a href="#workspace">Try the case →</a></section>
+<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p><a href="#capture">Read printed English</a> and review correction suggestions locally with Tesseract.js. Use Adjust scan for perspective correction and Find words for line and word selection. Match handwriting compares each detected word with your examples. Page types and dates are estimates. Review both before ordering. The benchmark shown here is a separate research engine.</p><a href="#workspace">Try the case →</a></section>
 <section id="ready"><p class="badge">Handwriting collection</p><h2>Try the printable sheets</h2><p><a href="./Lumina_Handwriting_Sample_Sheets.pdf" download>Download two A4 sheets</a> · <a href="./Lumina_Handwriting_Labels.json" download>Download blank labels</a></p><small>The second page is for testing, not training.</small></section>
 </div></div></div>
-<footer><span>Educational preview only · No patient data · Build 2026.12.14.6</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
+<footer><span>Educational preview only · No patient data · Build 2026.12.14.7</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
 </main></body></html>
