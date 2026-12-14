@@ -8,24 +8,66 @@
 <title>Lumina Clinical | Workflow preview</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf4f3;color:#142d38;font:16px/1.52 system-ui,sans-serif}header{background:#0c2632;color:white}header div,main{max-width:43rem;margin:auto;padding:1.2rem}header p{margin:.25rem 0 0;color:#bfe3dc}h1,h2,h3,p{margin-top:0}h1{margin-bottom:0;font-size:clamp(2rem,7vw,3rem);letter-spacing:-.05em}h2{font-size:1.4rem}section{padding:1rem 1.15rem;margin-bottom:1rem;background:white;border:1px solid #cddcdb;border-radius:1rem}.flag{background:#fff5dc;border-color:#e8c880}.badge{font-weight:750;font-size:.77rem;text-transform:uppercase;letter-spacing:.08em;color:#106760}button,a{font:inherit}button{padding:.7rem .9rem;border:0;border-radius:.6rem;background:#08635c;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a{color:#075d58}pre{font:inherit;white-space:pre-wrap}fieldset{border:none;margin:0;padding:0}label{display:block;margin:.65rem 0}small{color:#425b62}footer{padding:.1rem 0 1.1rem}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #08635c;outline-offset:3px}@media print{header,footer,.controls,#evidence,#ready{display:none}body,section{background:white}main{max-width:none;padding:0}section:has(#summary){border:0}}
+
+body{background:#f3f6f7;color:#172f3c;font:15px/1.55 system-ui,sans-serif}
+header div,main{max-width:1120px;padding:0 28px}
+header div,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header div{min-height:72px}header strong{font-size:20px;letter-spacing:-.6px;display:flex;align-items:center;gap:11px}
+.mark{display:grid;place-items:center;width:32px;height:32px;background:#82e6c6;color:#0c2632;border-radius:9px;font-size:24px}
+nav a{color:#c3d6dd;font-weight:600;text-decoration:none;padding:23px 3px 19px;border-bottom:4px solid transparent}
+nav a[aria-current=page]{border-color:#82e6c6;color:white}
+main{padding-top:34px}h1{font-size:clamp(28px,4vw,39px);line-height:1.18;margin:6px 0 10px}
+h2{font-size:21px;letter-spacing:-.6px;margin-bottom:12px}p{margin-bottom:14px}
+.lead{color:#516874;margin-bottom:26px}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}
+section{padding:24px;border:1px solid #d9e3e7;border-radius:15px;box-shadow:0 3px 6px #12354204;margin-bottom:20px}
+.badge{font-size:12px;margin-bottom:7px}.pill{background:#fff1d3;color:#835311;font-size:12px;padding:5px 11px;border-radius:18px;font-weight:650}
+details{border-top:1px solid #e4eaed;padding:14px 0}details:last-child{padding-bottom:0}
+summary{cursor:pointer;font-weight:650}details p{margin:6px 0 0 18px;color:#435963}
+label{border:1px solid #d7e2e5;padding:13px;border-radius:10px;display:flex;gap:10px;align-items:baseline;cursor:pointer}
+input{accent-color:#07635b;flex-shrink:0}label:has(:checked){border-color:#07635b;background:#eaf9f5}
+fieldset{margin:10px 0}legend{font-weight:650;font-size:14px}
+button{font-weight:650}#generate{width:100%}#reset{background:transparent;color:#07635b}
+#update{background:#baf4dc;color:#12343b;margin-bottom:16px}
+footer{font-size:13px;color:#526771;padding:10px 0 28px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;margin:15px 0}td,th{text-align:right;padding:12px 5px;border-bottom:1px solid #d9e3e7}th:first-child{text-align:left}thead{color:#536877;font-size:13px}td{font-variant-numeric:tabular-nums;font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:740px){.grid{display:block}header div{flex-direction:column;align-items:start;padding-top:14px;gap:2px}nav a{padding:10px 3px}main{padding:22px 15px}section{padding:18px}.row{gap:6px;flex-wrap:wrap}footer{gap:10px}table{font-size:13px}}
+@media print{header,footer,.controls,#evidence,#ready,#intro,#update{display:none!important}.grid{display:block}body{background:white}}
 </style>
-<script defer src="./demo.js"></script>
-</head>
-<body>
-<header><div><p>FICTIONAL WORKFLOW PREVIEW</p><h1>Lumina Clinical</h1><p>From ward notes to a reviewed discharge draft.</p></div></header>
-<main>
-<section class="flag" aria-label="Demo limits"><strong>Fictional data only.</strong> This preview uses built-in examples. It does not upload photos, run OCR or accept patient records.</section>
-<section id="evidence"><p class="badge">01 / Review sources</p><h2>Fictional OBG admission</h2>
-<details><summary>Admission note</summary><p>Admitted for observation. Initial monitoring recorded as reassuring.</p></details>
-<details><summary>Operation report</summary><p>Emergency caesarean documented. Fictional procedure entry: sterilisation not performed.</p></details>
-<details><summary>Later progress note</summary><p>Fictional procedure entry: sterilisation performed.</p></details>
-<details><summary>Fictional lab report</summary><p>Haemoglobin 10.4 g/dL. Source: demo lab report.</p></details></section>
-<section class="controls"><p class="badge">02 / Resolve a conflict</p><h2>Two notes disagree</h2><p>Until a reviewer acts, the demo won't produce its sample draft.</p>
+<script defer src="./demo.js"></script></head>
+<body data-build="2026.12.14.1">
+<header><div><strong><span class="mark" aria-hidden="true">✳</span>Lumina Clinical</strong><nav><a href="#workspace">Case review</a><a href="#development">Development</a></nav></div></header>
+<main><button id="update" hidden>New version available · Reload and clear review</button>
+<div id="workspace">
+<div id="intro"><div class="badge">Fictional case · OBG 001</div><h1>Discharge review</h1>
+<p class="lead">Compare the four source notes and resolve one conflict to create a sample draft. This preview uses fictional data only.</p></div>
+<div class="grid"><section id="evidence"><div class="row"><p class="badge">01 / Source notes</p><span class="pill">1 conflict</span></div><h2>Obstetric admission</h2>
+<details open><summary>Admission note</summary><p>Admitted for observation. Initial monitoring recorded as reassuring.</p></details>
+<details open><summary>Operation report</summary><p>Emergency caesarean documented. Fictional procedure entry: sterilisation not performed.</p></details>
+<details open><summary>Later progress note</summary><p>Fictional procedure entry: sterilisation performed.</p></details>
+<details open><summary>Fictional lab report</summary><p>Haemoglobin 10.4 g/dL. Source: demo lab report.</p></details></section>
+<div><section class="controls"><p class="badge">02 / Resolve a conflict</p><h2>Two notes disagree</h2><p>The operation report and the later progress note disagree about sterilisation.</p>
 <fieldset><legend>Resolve the fictional procedure entry</legend>
 <label><input type="radio" name="resolution" value="omit"> Leave the unverified procedure out and flag for follow-up</label>
 <label><input type="radio" name="resolution" value="report"> Accept the operation report after fictional reviewer verification</label>
 </fieldset><button id="generate" type="button" disabled>Generate sample draft</button></section>
-<section id="draft" hidden><p class="badge">03 / Inspect the draft</p><h2>Sample discharge draft</h2><pre id="summary"></pre><button class="controls" id="print" type="button">Print fictional draft</button></section>
+
+</div></div>
+<section id="draft" hidden aria-live="polite"><p class="badge">03 / Review output</p><h2>Sample discharge draft</h2><pre id="summary"></pre><button class="controls" id="print">Print fictional draft</button><button class="controls" id="reset">Start over</button></section>
+</div>
+<div id="development" hidden>
+<div class="badge">B04 · In progress</div><h1>Development</h1>
+<p class="lead">Build 2026.12.14.1 · 14 December 2026</p>
+<div class="grid"><section><p class="badge">OCR experiment · Run 4</p><h2>Should a second reading replace the first?</h2>
+<p>Across 57 synthetic pages, automatic replacement lost 73 correct rows and added 73 numerical errors.</p>
+<table><thead><tr><th>Measure</th><th>Primary</th><th>Replacement</th></tr></thead><tbody>
+<tr><th>Correct rows</th><td>283/342</td><td>210/342</td></tr>
+<tr><th>Accuracy</th><td>82.75%</td><td>61.40%</td></tr>
+<tr><th>Numerical errors</th><td>47</td><td>120</td></tr></tbody></table>
+<p>The next test will check whether flagging disagreements helps a reviewer catch errors. Keep automatic replacement off.</p>
+<a href="https://github.com/osmosis0415-a11y/lumina-clinical-core/actions/runs/49212213507">View benchmark report ↗</a></section>
+<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p>Photo capture, OCR and patient records are unavailable in this preview.</p><a href="#workspace">Try the case →</a></section>
 <section id="ready"><p class="badge">Handwriting collection</p><h2>Try the printable sheets</h2><p><a href="./Lumina_Handwriting_Sample_Sheets.pdf" download>Download two A4 sheets</a> · <a href="./Lumina_Handwriting_Labels.json" download>Download blank labels</a></p><small>The second page is for testing, not training.</small></section>
-<footer>Install from your browser menu if offered. This is an educational project preview, not the clinical app and not associated with Discharge Desk.</footer>
+</div></div></div>
+<footer><span>Educational preview only · No patient data · Build 2026.12.14.1</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
 </main></body></html>
