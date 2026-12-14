@@ -70,14 +70,16 @@ dialog::backdrop{background:#0b2839aa}
 @media print{#capture{display:none!important}}
 #revision{display:block;width:100%;font:16px/1.55 system-ui;color:#143540;padding:12px;border:1px solid #819da3;border-radius:9px;resize:vertical}#editor pre{overflow-wrap:anywhere}#capture .panel>*{min-width:0}#dictionary{padding:14px 0 22px}#capture #editor button,#entries button{margin:4px 4px 4px 0;white-space:normal;overflow-wrap:anywhere}#capture .well{overflow:auto}#capture canvas{cursor:zoom-in}#capture .well.zoom{display:block;max-height:65vh}#capture .zoom canvas{max-width:none;max-height:none;cursor:zoom-out}#capture .well:focus-visible{outline:3px solid teal}
 #capture #penLab{width:min(560px,95vw);max-width:95vw;max-height:92dvh;padding:18px}#penLab h2{margin:0;font-size:19px}#penLab canvas{width:100%;height:auto;max-height:none;display:block;touch-action:none;border:1px solid #90b7b4;border-radius:9px;margin-bottom:12px;cursor:crosshair}#penLab #pick{width:auto;max-height:42vh;max-width:100%;margin-inline:auto}#targetWord{font:inherit;border:1px solid #90b7b4;padding:10px;border-radius:8px;min-width:100px;width:55%;flex:1}#answer{background:#eff8f6;border-radius:9px;padding:10px;margin:12px 0;overflow-wrap:anywhere}#penLab details{margin-top:15px}#templates button{margin:4px;overflow-wrap:anywhere;max-width:96%}
+#capture #scanner{width:min(900px,96vw);max-width:96vw;max-height:94dvh;padding:18px}#scanner h2{margin:0}.scanGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;background:#e8eff1;padding:10px;border-radius:12px}#capture .scanGrid canvas{max-height:48vh;max-width:100%;width:auto;height:auto;cursor:default;vertical-align:middle}#capture #edges{touch-action:none;cursor:crosshair}#scanner label{margin:5px 0;padding:8px;font-size:14px}#capture .scanTools{margin-bottom:12px}#flagButtons,#chips{display:flex;gap:7px;flex-wrap:wrap;max-height:170px;overflow:auto;padding:6px 0}#capture #flagButtons button{margin:0;background:#fff1d3;color:#79490b;overflow-wrap:anywhere;max-width:100%}#capture #detailCrop{margin:10px 0;max-height:90px;cursor:default}#capture #chips canvas{height:32px;max-width:130px;vertical-align:middle;cursor:pointer}#capture #chips button{padding:6px}#capture #regionTray{background:#f1f7f6;padding:10px;border-radius:12px}#capture #surface canvas{object-fit:contain}#capture #flags{border:0;padding:8px 0}
+@media(max-width:600px){#capture #scanner{padding:12px}#capture .scanGrid canvas{max-height:31vh}.scanGrid{padding:6px;gap:6px}.scanGrid .badge{font-size:10px}#capture #scanner label{flex:1;white-space:nowrap;font-size:12px}#capture #scanner .tools{gap:4px}}
 </style>
-<script defer src="./reader-v5.js"></script></head>
-<body data-build="2026.12.14.5">
+<script defer src="./reader-v6.js"></script></head>
+<body data-build="2026.12.14.6">
 <header><div><strong><span class="mark" aria-hidden="true">✳</span>Lumina Clinical</strong><nav><a href="#capture">Capture</a><a href="#workspace">Case review</a><a href="#development">Development</a></nav></div></header>
 <main><button id="update" hidden>New version available · Reload and clear all pages</button>
 <div id="capture" hidden>
 <div id="begin">
-<section class="hero"><div><p class="badge">Document capture · Preview</p><h1>Start a new case</h1><p>Read printed English and teach Lumina individual handwritten words. Start a case to practice on a page, or try the pen below.</p><button id="newCase">＋ New case</button></div>
+<section class="hero"><div><p class="badge">Document capture · Preview</p><h1>Start a new case</h1><p>Adjust the page edges, reduce shadows and check uncertain readings against your original.</p><button id="newCase">＋ New case</button></div>
 <svg viewBox="0 0 300 240" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="147" cy="120" r="111" fill="#194757"/>
 <g transform="rotate(12 150 120)"><rect x="96" y="30" width="135" height="182" rx="9" fill="#67b9ab"/></g>
@@ -92,7 +94,7 @@ dialog::backdrop{background:#0b2839aa}
 <p role="status" id="notice"></p>
 <div class="panel">
 <section id="viewer" hidden><div class="row"><h2 id="pageName"></h2><span class="badge" id="checked"></span></div>
-<div class="well" id="surface"></div><div id="strip" aria-label="Choose a page"></div>
+<div class="tools scanTools"><button id="scan">Adjust scan</button><button id="restore" hidden class="plain">Restore original</button><button id="regions" class="soft" hidden>Find words</button></div><div class="well" id="surface"></div><div id="regionTray" hidden><p id="segInfo" class="hint"></p><div class="tools"><button id="prevLine" class="plain">Previous line</button><button id="nextLine" class="plain">Next line</button></div><div id="chips"></div></div><div id="strip" aria-label="Choose a page"></div>
 <div class="tools"><button class="plain" id="rotate">↻ Rotate</button><button class="plain" id="earlier">← Earlier</button><button class="plain" id="later">Later →</button><button class="danger" id="remove">Remove</button></div></section>
 <section id="addPane"><h2>Add pages</h2><p class="hint">Non-sensitive pages only. Remove all personal details first. No patient records.</p>
 <div class="tools"><button id="snap">Take photo</button><button class="soft" id="browse">Choose images</button></div>
@@ -105,7 +107,7 @@ dialog::backdrop{background:#0b2839aa}
 <button class="soft wide" id="penOpen">Practice handwriting</button>
 <button id="recognize" class="wide">Read text on device</button>
 <p class="hint" id="ocrStatus" role="status"></p>
-<div id="editor" hidden><details><summary>Original reading</summary><pre id="original"></pre></details>
+<div id="editor" hidden><details id="flags" open><summary id="flagTitle"></summary><p class="hint">Check numbers and words with OCR scores below 80. Select a reading to compare it with the original. Scores are estimates and can miss errors.</p><div id="flagButtons"></div><canvas id="detailCrop" hidden></canvas><p class="hint" id="flagNote"></p></details><details><summary>Original reading</summary><pre id="original"></pre></details>
 <label for="revision">Reviewed text</label><textarea id="revision" rows="8" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
 <div id="suggest"></div><p class="hint">Correct a word above, then choose which changes to remember. Suggestions never apply automatically.</p>
 <div id="learn"></div></div>
@@ -119,7 +121,11 @@ dialog::backdrop{background:#0b2839aa}
 <p>Only word pairs you approve stay in this tab across cases. Never teach names or identifiers. Reload to forget them, or export a plain JSON dictionary for reuse.</p>
 <div id="entries"></div><div class="tools"><button class="plain" id="saveDict">Export words</button><button class="plain" id="loadDict">Import words</button><button id="forget" class="danger">Forget all</button></div>
 <input type="file" id="dictFile" accept=".json" hidden><p id="dictNote" role="status"></p></details>
-<dialog id="penLab" aria-labelledby="penTitle">
+<dialog id="scanner" aria-labelledby="scanTitle"><div class="row"><h2 id="scanTitle">Adjust scan</h2><button class="plain" id="closeScan">Cancel</button></div>
+<p class="hint" id="edgeInfo"></p><div class="scanGrid"><div><div class="badge">Drag the four corners</div><canvas id="edges" aria-label="Page outline"></canvas></div>
+<div><div class="badge">Result</div><canvas id="result" aria-label="Corrected page"></canvas></div></div>
+<div class="tools"><button class="plain" id="fullPage">Full page</button><button class="plain" id="autoPage">Find edges</button><label><input type="checkbox" checked id="deskew"> Straighten</label><label><input type="checkbox" checked id="light"> Reduce shadows</label></div>
+<p class="hint" id="measure"></p><p id="warnScan" class="hint">Applying a scan resets this page’s transcription and review. Check all four edges.</p><button id="useScan" class="wide">Apply scan</button></dialog><dialog id="penLab" aria-labelledby="penTitle">
 <div class="row"><h2 id="penTitle">Handwriting practice</h2><button class="plain" id="penClose">Close</button></div>
 <p class="hint">Use one ordinary English word. No names, numbers or identifiers. Teach a few examples of at least two different words, then test a fresh sample.</p>
 <div class="tools"><button id="drawMode">Write a word</button><button id="cropMode" class="plain">Select from page</button></div>
@@ -153,7 +159,7 @@ dialog::backdrop{background:#0b2839aa}
 </div>
 <div id="development" hidden>
 <div class="badge">B04 · In progress</div><h1>Development</h1>
-<p class="lead">Build 2026.12.14.5 · 14 December 2026</p>
+<p class="lead">Build 2026.12.14.6 · 14 December 2026</p>
 <div class="grid"><section><p class="badge">OCR experiment · Run 4</p><h2>Should a second reading replace the first?</h2>
 <p>Across 57 synthetic pages, automatic replacement lost 73 correct rows and added 73 numerical errors.</p>
 <table><thead><tr><th>Measure</th><th>Primary</th><th>Replacement</th></tr></thead><tbody>
@@ -162,8 +168,8 @@ dialog::backdrop{background:#0b2839aa}
 <tr><th>Numerical errors</th><td>47</td><td>120</td></tr></tbody></table>
 <p>The next test will check whether flagging disagreements helps a reviewer catch errors. Keep automatic replacement off.</p>
 <a href="https://github.com/osmosis0415-a11y/lumina-clinical-core/actions/runs/49212213507">View benchmark report ↗</a></section>
-<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p><a href="#capture">Read printed English</a> and review correction suggestions locally with Tesseract.js. Handwriting practice uses your labeled word shapes. The benchmark shown here is a separate research engine.</p><a href="#workspace">Try the case →</a></section>
+<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p><a href="#capture">Read printed English</a> and review correction suggestions locally with Tesseract.js. Use Adjust scan for perspective correction and Find words for line and word selection. Handwriting practice uses your labeled word shapes. The benchmark shown here is a separate research engine.</p><a href="#workspace">Try the case →</a></section>
 <section id="ready"><p class="badge">Handwriting collection</p><h2>Try the printable sheets</h2><p><a href="./Lumina_Handwriting_Sample_Sheets.pdf" download>Download two A4 sheets</a> · <a href="./Lumina_Handwriting_Labels.json" download>Download blank labels</a></p><small>The second page is for testing, not training.</small></section>
 </div></div></div>
-<footer><span>Educational preview only · No patient data · Build 2026.12.14.5</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
+<footer><span>Educational preview only · No patient data · Build 2026.12.14.6</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
 </main></body></html>
