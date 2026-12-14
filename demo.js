@@ -12,3 +12,31 @@ generate.addEventListener("click",()=>{
 });
 document.getElementById("print").addEventListener("click",()=>{if(!draft.hidden)window.print();});
 if("serviceWorker" in navigator && location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+const byId=id=>document.getElementById(id);
+if(byId("workspace")){
+  const switchView=()=>{
+    const dev=location.hash==="#development";
+    byId("workspace").hidden=dev;
+    byId("development").hidden=!dev;
+    for(const a of document.querySelectorAll("nav a"))a.setAttribute("aria-current",a.hash===(dev?"#development":"#workspace")?"page":"false");
+  };
+  addEventListener("hashchange",switchView); switchView();
+  byId("reset").onclick=()=>{
+    for(const input of document.querySelectorAll('input[name="resolution"]'))input.checked=false;
+    summary.textContent="";draft.hidden=true;generate.disabled=true;
+    byId("evidence").scrollIntoView({block:"start"});
+  };
+  const update=byId("update");
+  update.onclick=()=>location.reload();
+  async function check(){
+    if(document.hidden||!update.hidden||!navigator.onLine)return;
+    try{
+      const response=await fetch("./index.html",{cache:"no-store"});
+      if(!response.ok)return;
+      const version=(await response.text()).match(/data-build="([\w.-]+)"/)?.[1];
+      if(version&&version!==document.body.dataset.build)update.hidden=false;
+    }catch{}
+  }
+  setInterval(check,60000);document.addEventListener("visibilitychange",check);
+}
