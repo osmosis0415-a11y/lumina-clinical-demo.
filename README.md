@@ -25,3 +25,11 @@ Correct a single word and choose **Remember**. Only approved English word pairs 
 Use Try the pen on the Capture screen or Practice handwriting during page review. Label isolated English words with 3–32 letters, without names or numbers. Test a fresh example after teaching at least two distinct words. The local matcher compares downsampled shape templates and may return no match. Each suggestion requires review. This experimental tool cannot read entire handwritten pages or establish clinical accuracy.
 
 Page images and manual text are removed on case clearing. Approved templates stay in memory across cases until deleted or reloaded. Handwriting exports contain labels and recognizable shapes. Keep these files private and import them only on a trusted device.
+
+## Scanner v6
+
+Select Adjust scan before transcription. Check the four estimated corners, drag them if needed, and preview shadow reduction and straightening. Border detection works best on a contrasting background. Full page keeps the whole frame. Apply scan resets that page’s review and text. Restore original recovers the source image.
+
+During review, Find words estimates line and word boundaries for manual selection. Choose a word thumbnail to inspect the selection, test it against examples, or label it. Ruled pages, overlapping lines and connected handwriting can cause missed or merged boxes. Use manual selection when needed.
+
+Printed OCR flags numeric tokens and readings scoring below 80. Select a flag to inspect the corresponding region on the scanned page. Scores are engine estimates. Review the entire page against the source, including unflagged text. Corrections remain opt-in suggestions.
