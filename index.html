@@ -69,21 +69,22 @@ dialog::backdrop{background:#0b2839aa}
 @media(max-width:740px){nav{gap:15px;font-size:14px}#capture .panel,#capture .hero{grid-template-columns:1fr}#capture .hero svg{grid-row:1;max-height:135px}#capture .tools button{padding:10px;font-size:14px}#capture .well{min-height:165px}#capture canvas{max-height:38vh}header div{padding-inline:14px}}
 @media print{#capture{display:none!important}}
 #revision{display:block;width:100%;font:16px/1.55 system-ui;color:#143540;padding:12px;border:1px solid #819da3;border-radius:9px;resize:vertical}#editor pre{overflow-wrap:anywhere}#capture .panel>*{min-width:0}#dictionary{padding:14px 0 22px}#capture #editor button,#entries button{margin:4px 4px 4px 0;white-space:normal;overflow-wrap:anywhere}#capture .well{overflow:auto}#capture canvas{cursor:zoom-in}#capture .well.zoom{display:block;max-height:65vh}#capture .zoom canvas{max-width:none;max-height:none;cursor:zoom-out}#capture .well:focus-visible{outline:3px solid teal}
+#capture #penLab{width:min(560px,95vw);max-width:95vw;max-height:92dvh;padding:18px}#penLab h2{margin:0;font-size:19px}#penLab canvas{width:100%;height:auto;max-height:none;display:block;touch-action:none;border:1px solid #90b7b4;border-radius:9px;margin-bottom:12px;cursor:crosshair}#penLab #pick{width:auto;max-height:42vh;max-width:100%;margin-inline:auto}#targetWord{font:inherit;border:1px solid #90b7b4;padding:10px;border-radius:8px;min-width:100px;width:55%;flex:1}#answer{background:#eff8f6;border-radius:9px;padding:10px;margin:12px 0;overflow-wrap:anywhere}#penLab details{margin-top:15px}#templates button{margin:4px;overflow-wrap:anywhere;max-width:96%}
 </style>
-<script defer src="./reader-v4.js"></script></head>
-<body data-build="2026.12.14.4">
+<script defer src="./reader-v5.js"></script></head>
+<body data-build="2026.12.14.5">
 <header><div><strong><span class="mark" aria-hidden="true">✳</span>Lumina Clinical</strong><nav><a href="#capture">Capture</a><a href="#workspace">Case review</a><a href="#development">Development</a></nav></div></header>
 <main><button id="update" hidden>New version available · Reload and clear all pages</button>
 <div id="capture" hidden>
 <div id="begin">
-<section class="hero"><div><p class="badge">Document capture · Preview</p><h1>Start a new case</h1><p>Read printed English on your device. Compare the text with each page and teach Lumina recurring word corrections.</p><button id="newCase">＋ New case</button></div>
+<section class="hero"><div><p class="badge">Document capture · Preview</p><h1>Start a new case</h1><p>Read printed English and teach Lumina individual handwritten words. Start a case to practice on a page, or try the pen below.</p><button id="newCase">＋ New case</button></div>
 <svg viewBox="0 0 300 240" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="147" cy="120" r="111" fill="#194757"/>
 <g transform="rotate(12 150 120)"><rect x="96" y="30" width="135" height="182" rx="9" fill="#67b9ab"/></g>
 <g transform="rotate(-8 150 120)"><rect x="78" y="23" width="137" height="188" rx="9" fill="#f6faf8"/><path stroke="#207968" stroke-width="6" d="M99 51h19m-9-9v19M135 49h57"/><path stroke="#aac7cb" stroke-width="5" d="M98 80h95M98 94h68M98 136h95M98 150h80M98 164h65"/><path stroke="#235764" stroke-width="3" d="M96 114h25l7-9 9 17 10-30 9 22h38"/></g>
 <path stroke="#8ff2cf" stroke-width="4" d="M49 68V40h26m148 0h26v28M49 170v28h26m148 0h26v-28"/><path stroke="#55dcb8" stroke-width="3" d="M39 126h220"/>
 <circle cx="220" cy="183" r="28" fill="#94ebcb"/><path stroke="#10413d" stroke-width="5" d="M207 183l9 9 17-19"/></svg></section>
-<section><h2>Try a complete example</h2><p>See how two conflicting notes affect a sample discharge draft.</p><a href="#workspace">Open fictional case review →</a></section></div>
+<section><h2>Teach your handwriting</h2><p>Write a few words and test a new example on this device.</p><button id="practice">Try the pen</button></section><section><h2>Try a complete example</h2><p>See how two conflicting notes affect a sample discharge draft.</p><a href="#workspace">Open fictional case review →</a></section></div>
 <div id="session" hidden>
 <div class="row"><div class="badge" id="caseNumber"></div><button class="danger" id="discard">Clear case</button></div>
 <h1 id="stage" tabindex="-1">Capture documents</h1>
@@ -100,7 +101,8 @@ dialog::backdrop{background:#0b2839aa}
 <p class="hint">Use a phone camera or select files. Desktop browsers may open a file picker for both. Up to 12 JPEG, PNG or WebP images, 12 MB each.</p>
 <button id="sample" class="plain wide">Try two sample pages</button>
 <button class="wide" id="review" disabled>Review images →</button></section>
-<section id="checkPane" hidden><h2>Check this page</h2><p class="hint">English print only. Verify every number against the image. Handwriting may be missed.</p>
+<section id="checkPane" hidden><h2>Check this page</h2><p class="hint">Use OCR for English print or practice matching individual handwritten words. Verify every number against the image.</p>
+<button class="soft wide" id="penOpen">Practice handwriting</button>
 <button id="recognize" class="wide">Read text on device</button>
 <p class="hint" id="ocrStatus" role="status"></p>
 <div id="editor" hidden><details><summary>Original reading</summary><pre id="original"></pre></details>
@@ -112,12 +114,26 @@ dialog::backdrop{background:#0b2839aa}
 <button id="back" class="plain wide">Back to capture</button></section>
 <section id="complete" hidden><h2>Reviewed pages</h2><ol id="order"></ol><button id="saveText" class="wide">Download reviewed text</button><p>Text stays separate from the example discharge draft. Verify against the originals before reuse.</p><div class="tools"><button id="edit" class="plain">Review again</button><button id="another">New case</button></div></section>
 </div></div>
-<p class="paper"><strong>Non-sensitive documents only.</strong> Remove identifiers before selecting files. Do not use patient records or rely on this preview for clinical decisions. Lumina keeps images in this tab’s memory. Clearing the case or reloading removes them from the app. Your camera may save its own copy.</p>
+<p class="paper"><strong>Non-sensitive documents only.</strong> Remove identifiers before selecting files. Do not use patient records or rely on this preview for clinical decisions. Lumina keeps images in this tab’s memory. Clearing the case or reloading removes page images. Approved word shapes remain until deleted or reloaded. Your camera may save its own copy.</p>
 <details id="dictionary"><summary id="dictLabel">Correction dictionary</summary>
 <p>Only word pairs you approve stay in this tab across cases. Never teach names or identifiers. Reload to forget them, or export a plain JSON dictionary for reuse.</p>
 <div id="entries"></div><div class="tools"><button class="plain" id="saveDict">Export words</button><button class="plain" id="loadDict">Import words</button><button id="forget" class="danger">Forget all</button></div>
 <input type="file" id="dictFile" accept=".json" hidden><p id="dictNote" role="status"></p></details>
-<dialog id="confirmClear"><h2>Clear these pages?</h2><p>This removes images and transcriptions. Remembered word pairs remain until you choose Forget all or reload.</p><div class="tools"><button class="plain" id="cancelClear">Cancel</button><button id="yesClear">Clear pages</button></div></dialog>
+<dialog id="penLab" aria-labelledby="penTitle">
+<div class="row"><h2 id="penTitle">Handwriting practice</h2><button class="plain" id="penClose">Close</button></div>
+<p class="hint">Use one ordinary English word. No names, numbers or identifiers. Teach a few examples of at least two different words, then test a fresh sample.</p>
+<div class="tools"><button id="drawMode">Write a word</button><button id="cropMode" class="plain">Select from page</button></div>
+<p id="penHelp" class="hint"></p>
+<canvas id="pad" width="720" height="210" aria-label="Word drawing pad"></canvas>
+<canvas id="pick" hidden aria-label="Drag a box around one word"></canvas>
+<div class="tools"><button class="plain" id="erase">Clear sample</button><button id="predict">Test sample</button></div>
+<p role="status" id="answer"></p>
+<button id="append" hidden class="soft wide">Append to reviewed text</button>
+<label for="targetWord">Correct spelling</label><div class="tools"><input id="targetWord" placeholder="e.g. review" maxlength="32" autocorrect="off" autocomplete="off" spellcheck="false"><button id="teach">Teach word</button></div>
+<details><summary id="modelCount">My examples</summary>
+<p class="hint">Examples are stored as small word shapes in this tab across cases. Export to keep them before reloading. Treat the file as private. Import adds to this collection.</p>
+<div id="templates"></div><div class="tools"><button class="plain" id="exportPen">Export</button><button class="plain" id="importPen">Import</button><button class="danger" id="forgetPen">Forget examples</button></div>
+<input hidden type="file" accept=".json" id="penFile"></details></dialog><dialog id="confirmClear"><h2>Clear these pages?</h2><p>This removes images and transcriptions. Remembered word pairs and handwriting examples remain until you delete them or reload.</p><div class="tools"><button class="plain" id="cancelClear">Cancel</button><button id="yesClear">Clear pages</button></div></dialog>
 </div><div id="workspace">
 <div id="intro"><div class="badge">Fictional case · OBG 001</div><h1>Discharge review</h1>
 <p class="lead">Compare the four source notes and resolve one conflict to create a sample draft. This preview uses fictional data only.</p></div>
@@ -137,7 +153,7 @@ dialog::backdrop{background:#0b2839aa}
 </div>
 <div id="development" hidden>
 <div class="badge">B04 · In progress</div><h1>Development</h1>
-<p class="lead">Build 2026.12.14.4 · 14 December 2026</p>
+<p class="lead">Build 2026.12.14.5 · 14 December 2026</p>
 <div class="grid"><section><p class="badge">OCR experiment · Run 4</p><h2>Should a second reading replace the first?</h2>
 <p>Across 57 synthetic pages, automatic replacement lost 73 correct rows and added 73 numerical errors.</p>
 <table><thead><tr><th>Measure</th><th>Primary</th><th>Replacement</th></tr></thead><tbody>
@@ -146,8 +162,8 @@ dialog::backdrop{background:#0b2839aa}
 <tr><th>Numerical errors</th><td>47</td><td>120</td></tr></tbody></table>
 <p>The next test will check whether flagging disagreements helps a reviewer catch errors. Keep automatic replacement off.</p>
 <a href="https://github.com/osmosis0415-a11y/lumina-clinical-core/actions/runs/49212213507">View benchmark report ↗</a></section>
-<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p><a href="#capture">Read printed English</a> and review correction suggestions locally with Tesseract.js. The benchmark shown here is a separate research engine.</p><a href="#workspace">Try the case →</a></section>
+<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p><a href="#capture">Read printed English</a> and review correction suggestions locally with Tesseract.js. Handwriting practice uses your labeled word shapes. The benchmark shown here is a separate research engine.</p><a href="#workspace">Try the case →</a></section>
 <section id="ready"><p class="badge">Handwriting collection</p><h2>Try the printable sheets</h2><p><a href="./Lumina_Handwriting_Sample_Sheets.pdf" download>Download two A4 sheets</a> · <a href="./Lumina_Handwriting_Labels.json" download>Download blank labels</a></p><small>The second page is for testing, not training.</small></section>
 </div></div></div>
-<footer><span>Educational preview only · No patient data · Build 2026.12.14.4</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
+<footer><span>Educational preview only · No patient data · Build 2026.12.14.5</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
 </main></body></html>
