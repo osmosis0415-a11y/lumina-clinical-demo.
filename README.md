@@ -19,3 +19,9 @@ GitHub Pages publishes the root of main. Increment the HTML build identifier for
 The browser verifies and loads Tesseract.js 6.0.1, its 6.0.0 core and English data via jsDelivr on first use. Images and edits stay on the device. Photos of handwriting and complex layouts may be misread. This is separate from the clinical research benchmark.
 
 Correct a single word and choose **Remember**. Only approved English word pairs (3–32 letters) become suggestions for matching tokens. No model training, automatic replacements or numeric rules. Clear case removes images and transcripts. Reloading or choosing **Forget all** removes the dictionary. Export and import plain JSON to carry pairs between sessions. Never include identifying words. Files you download remain on your device.
+
+## Handwriting practice
+
+Use Try the pen on the Capture screen or Practice handwriting during page review. Label isolated English words with 3–32 letters, without names or numbers. Test a fresh example after teaching at least two distinct words. The local matcher compares downsampled shape templates and may return no match. Each suggestion requires review. This experimental tool cannot read entire handwritten pages or establish clinical accuracy.
+
+Page images and manual text are removed on case clearing. Approved templates stay in memory across cases until deleted or reloaded. Handwriting exports contain labels and recognizable shapes. Keep these files private and import them only on a trusted device.
