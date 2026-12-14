@@ -33,3 +33,11 @@ Select Adjust scan before transcription. Check the four estimated corners, drag 
 During review, Find words estimates line and word boundaries for manual selection. Choose a word thumbnail to inspect the selection, test it against examples, or label it. Ruled pages, overlapping lines and connected handwriting can cause missed or merged boxes. Use manual selection when needed.
 
 Printed OCR flags numeric tokens and readings scoring below 80. Select a flag to inspect the corresponding region on the scanned page. Scores are engine estimates. Review the entire page against the source, including unflagged text. Corrections remain opt-in suggestions.
+
+## v7 learning and chronology
+
+Use Learning profiles to save your approved word shapes and correction pairs to one of three local browser slots. Explicit saves use AES-256-GCM with a fresh 12-byte IV and a PBKDF2-SHA256 key derived from the passphrase with a random 16-byte salt and 600,000 iterations. Save again after teaching. Page images and transcripts are excluded. No passphrase recovery or sync is provided. Storage is browser- and origin-specific. Use only non-sensitive documents. Separate JSON exports are plain files.
+
+In Review images, Match handwriting on page segments the page and compares each candidate with your labeled examples. Teach at least two distinct words. This is closed-vocabulary matching. Unknown or unaccepted regions remain [?]. Use the source image to check each suggestion before appending. Run matching again after adding examples.
+
+Read text on device suggests a type and a date from recognized text. Check and edit both. Preview date order places undated pages last, preserves the order of ties and requires confirmation. Applying an order reopens review. Do not use this research preview for clinical decisions.
