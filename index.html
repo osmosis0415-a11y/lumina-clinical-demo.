@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#0c2632"><meta name="description" content="An installable fictional workflow preview of Lumina Clinical.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
+<title>Lumina Clinical | Workflow preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f3;color:#142d38;font:16px/1.52 system-ui,sans-serif}header{background:#0c2632;color:white}header div,main{max-width:43rem;margin:auto;padding:1.2rem}header p{margin:.25rem 0 0;color:#bfe3dc}h1,h2,h3,p{margin-top:0}h1{margin-bottom:0;font-size:clamp(2rem,7vw,3rem);letter-spacing:-.05em}h2{font-size:1.4rem}section{padding:1rem 1.15rem;margin-bottom:1rem;background:white;border:1px solid #cddcdb;border-radius:1rem}.flag{background:#fff5dc;border-color:#e8c880}.badge{font-weight:750;font-size:.77rem;text-transform:uppercase;letter-spacing:.08em;color:#106760}button,a{font:inherit}button{padding:.7rem .9rem;border:0;border-radius:.6rem;background:#08635c;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a{color:#075d58}pre{font:inherit;white-space:pre-wrap}fieldset{border:none;margin:0;padding:0}label{display:block;margin:.65rem 0}small{color:#425b62}footer{padding:.1rem 0 1.1rem}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #08635c;outline-offset:3px}@media print{header,footer,.controls,#evidence,#ready{display:none}body,section{background:white}main{max-width:none;padding:0}section:has(#summary){border:0}}
+</style>
+<script defer src="./demo.js"></script>
+</head>
+<body>
+<header><div><p>FICTIONAL WORKFLOW PREVIEW</p><h1>Lumina Clinical</h1><p>From ward notes to a reviewed discharge draft.</p></div></header>
+<main>
+<section class="flag" aria-label="Demo limits"><strong>Fictional data only.</strong> This preview uses built-in examples. It does not upload photos, run OCR or accept patient records.</section>
+<section id="evidence"><p class="badge">01 / Review sources</p><h2>Fictional OBG admission</h2>
+<details><summary>Admission note</summary><p>Admitted for observation. Initial monitoring recorded as reassuring.</p></details>
+<details><summary>Operation report</summary><p>Emergency caesarean documented. Fictional procedure entry: sterilisation not performed.</p></details>
+<details><summary>Later progress note</summary><p>Fictional procedure entry: sterilisation performed.</p></details>
+<details><summary>Fictional lab report</summary><p>Haemoglobin 10.4 g/dL. Source: demo lab report.</p></details></section>
+<section class="controls"><p class="badge">02 / Resolve a conflict</p><h2>Two notes disagree</h2><p>Until a reviewer acts, the demo won't produce its sample draft.</p>
+<fieldset><legend>Resolve the fictional procedure entry</legend>
+<label><input type="radio" name="resolution" value="omit"> Leave the unverified procedure out and flag for follow-up</label>
+<label><input type="radio" name="resolution" value="report"> Accept the operation report after fictional reviewer verification</label>
+</fieldset><button id="generate" type="button" disabled>Generate sample draft</button></section>
+<section id="draft" hidden><p class="badge">03 / Inspect the draft</p><h2>Sample discharge draft</h2><pre id="summary"></pre><button class="controls" id="print" type="button">Print fictional draft</button></section>
+<section id="ready"><p class="badge">Handwriting collection</p><h2>Try the printable sheets</h2><p><a href="./Lumina_Handwriting_Sample_Sheets.pdf" download>Download two A4 sheets</a> · <a href="./Lumina_Handwriting_Labels.json" download>Download blank labels</a></p><small>The second page is for testing, not training.</small></section>
+<footer>Install from your browser menu if offered. This is an educational project preview, not the clinical app and not associated with Discharge Desk.</footer>
+</main></body></html>
