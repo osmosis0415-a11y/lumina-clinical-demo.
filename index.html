@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="theme-color" content="#0c2632"><meta name="description" content="An installable fictional workflow preview of Lumina Clinical.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src blob: 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' blob: https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#0c2632"><meta name="description" content="Local document transcription for non-sensitive printed examples.">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
 <title>Lumina Clinical | Workflow preview</title>
 <style>
@@ -68,14 +68,15 @@ nav{gap:20px}nav a{white-space:nowrap}
 dialog::backdrop{background:#0b2839aa}
 @media(max-width:740px){nav{gap:15px;font-size:14px}#capture .panel,#capture .hero{grid-template-columns:1fr}#capture .hero svg{grid-row:1;max-height:135px}#capture .tools button{padding:10px;font-size:14px}#capture .well{min-height:165px}#capture canvas{max-height:38vh}header div{padding-inline:14px}}
 @media print{#capture{display:none!important}}
+#revision{display:block;width:100%;font:16px/1.55 system-ui;color:#143540;padding:12px;border:1px solid #819da3;border-radius:9px;resize:vertical}#editor pre{overflow-wrap:anywhere}#capture .panel>*{min-width:0}#dictionary{padding:14px 0 22px}#capture #editor button,#entries button{margin:4px 4px 4px 0;white-space:normal;overflow-wrap:anywhere}#capture .well{overflow:auto}#capture canvas{cursor:zoom-in}#capture .well.zoom{display:block;max-height:65vh}#capture .zoom canvas{max-width:none;max-height:none;cursor:zoom-out}#capture .well:focus-visible{outline:3px solid teal}
 </style>
-<script defer src="./demo.js?v=20261214-3"></script></head>
-<body data-build="2026.12.14.3">
+<script defer src="./reader-v4.js"></script></head>
+<body data-build="2026.12.14.4">
 <header><div><strong><span class="mark" aria-hidden="true">✳</span>Lumina Clinical</strong><nav><a href="#capture">Capture</a><a href="#workspace">Case review</a><a href="#development">Development</a></nav></div></header>
 <main><button id="update" hidden>New version available · Reload and clear all pages</button>
 <div id="capture" hidden>
 <div id="begin">
-<section class="hero"><div><p class="badge">Document capture · Preview</p><h1>Start a new case</h1><p>Photograph fictional notes, put the pages in order and check each image before finishing.</p><button id="newCase">＋ New case</button></div>
+<section class="hero"><div><p class="badge">Document capture · Preview</p><h1>Start a new case</h1><p>Read printed English on your device. Compare the text with each page and teach Lumina recurring word corrections.</p><button id="newCase">＋ New case</button></div>
 <svg viewBox="0 0 300 240" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="147" cy="120" r="111" fill="#194757"/>
 <g transform="rotate(12 150 120)"><rect x="96" y="30" width="135" height="182" rx="9" fill="#67b9ab"/></g>
@@ -92,21 +93,31 @@ dialog::backdrop{background:#0b2839aa}
 <section id="viewer" hidden><div class="row"><h2 id="pageName"></h2><span class="badge" id="checked"></span></div>
 <div class="well" id="surface"></div><div id="strip" aria-label="Choose a page"></div>
 <div class="tools"><button class="plain" id="rotate">↻ Rotate</button><button class="plain" id="earlier">← Earlier</button><button class="plain" id="later">Later →</button><button class="danger" id="remove">Remove</button></div></section>
-<section id="addPane"><h2>Add pages</h2>
+<section id="addPane"><h2>Add pages</h2><p class="hint">Non-sensitive pages only. Remove all personal details first. No patient records.</p>
 <div class="tools"><button id="snap">Take photo</button><button class="soft" id="browse">Choose images</button></div>
 <input type="file" id="camera" capture="environment" accept="image/*" hidden>
 <input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp" hidden>
 <p class="hint">Use a phone camera or select files. Desktop browsers may open a file picker for both. Up to 12 JPEG, PNG or WebP images, 12 MB each.</p>
 <button id="sample" class="plain wide">Try two sample pages</button>
 <button class="wide" id="review" disabled>Review images →</button></section>
-<section id="checkPane" hidden><h2>Check this page</h2><p>Check the orientation, legibility and page order. Remove and retake any unclear pages.</p>
+<section id="checkPane" hidden><h2>Check this page</h2><p class="hint">English print only. Verify every number against the image. Handwriting may be missed.</p>
+<button id="recognize" class="wide">Read text on device</button>
+<p class="hint" id="ocrStatus" role="status"></p>
+<div id="editor" hidden><details><summary>Original reading</summary><pre id="original"></pre></details>
+<label for="revision">Reviewed text</label><textarea id="revision" rows="8" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+<div id="suggest"></div><p class="hint">Correct a word above, then choose which changes to remember. Suggestions never apply automatically.</p>
+<div id="learn"></div></div>
 <label>Page type <select id="kind"><option>Other note</option><option>Admission note</option><option>Progress note</option><option>Operation report</option><option>Lab report</option><option>Discharge note</option></select></label>
 <button id="approve" class="wide">Mark reviewed</button><button id="finish" class="wide" disabled>Finish review</button>
 <button id="back" class="plain wide">Back to capture</button></section>
-<section id="complete" hidden><h2>Reviewed pages</h2><ol id="order"></ol><p>No text was extracted. These pages stay separate from the fictional draft.</p><div class="tools"><button id="edit" class="plain">Review again</button><button id="another">New case</button></div></section>
+<section id="complete" hidden><h2>Reviewed pages</h2><ol id="order"></ol><button id="saveText" class="wide">Download reviewed text</button><p>Text stays separate from the example discharge draft. Verify against the originals before reuse.</p><div class="tools"><button id="edit" class="plain">Review again</button><button id="another">New case</button></div></section>
 </div></div>
-<p class="paper"><strong>Fictional documents only.</strong> Never select patient records. Lumina keeps images in this tab’s memory. Clearing the case or reloading removes them from the app. Your camera may save its own copy.</p>
-<dialog id="confirmClear"><h2>Clear these pages?</h2><p>This removes all images and review decisions from this case.</p><div class="tools"><button class="plain" id="cancelClear">Cancel</button><button id="yesClear">Clear pages</button></div></dialog>
+<p class="paper"><strong>Non-sensitive documents only.</strong> Remove identifiers before selecting files. Do not use patient records or rely on this preview for clinical decisions. Lumina keeps images in this tab’s memory. Clearing the case or reloading removes them from the app. Your camera may save its own copy.</p>
+<details id="dictionary"><summary id="dictLabel">Correction dictionary</summary>
+<p>Only word pairs you approve stay in this tab across cases. Never teach names or identifiers. Reload to forget them, or export a plain JSON dictionary for reuse.</p>
+<div id="entries"></div><div class="tools"><button class="plain" id="saveDict">Export words</button><button class="plain" id="loadDict">Import words</button><button id="forget" class="danger">Forget all</button></div>
+<input type="file" id="dictFile" accept=".json" hidden><p id="dictNote" role="status"></p></details>
+<dialog id="confirmClear"><h2>Clear these pages?</h2><p>This removes images and transcriptions. Remembered word pairs remain until you choose Forget all or reload.</p><div class="tools"><button class="plain" id="cancelClear">Cancel</button><button id="yesClear">Clear pages</button></div></dialog>
 </div><div id="workspace">
 <div id="intro"><div class="badge">Fictional case · OBG 001</div><h1>Discharge review</h1>
 <p class="lead">Compare the four source notes and resolve one conflict to create a sample draft. This preview uses fictional data only.</p></div>
@@ -126,7 +137,7 @@ dialog::backdrop{background:#0b2839aa}
 </div>
 <div id="development" hidden>
 <div class="badge">B04 · In progress</div><h1>Development</h1>
-<p class="lead">Build 2026.12.14.3 · 14 December 2026</p>
+<p class="lead">Build 2026.12.14.4 · 14 December 2026</p>
 <div class="grid"><section><p class="badge">OCR experiment · Run 4</p><h2>Should a second reading replace the first?</h2>
 <p>Across 57 synthetic pages, automatic replacement lost 73 correct rows and added 73 numerical errors.</p>
 <table><thead><tr><th>Measure</th><th>Primary</th><th>Replacement</th></tr></thead><tbody>
@@ -135,8 +146,8 @@ dialog::backdrop{background:#0b2839aa}
 <tr><th>Numerical errors</th><td>47</td><td>120</td></tr></tbody></table>
 <p>The next test will check whether flagging disagreements helps a reviewer catch errors. Keep automatic replacement off.</p>
 <a href="https://github.com/osmosis0415-a11y/lumina-clinical-core/actions/runs/49212213507">View benchmark report ↗</a></section>
-<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p><a href="#capture">Capture fictional documents</a>, reorder pages and review images locally. OCR and patient records remain unavailable.</p><a href="#workspace">Try the case →</a></section>
+<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p><a href="#capture">Read printed English</a> and review correction suggestions locally with Tesseract.js. The benchmark shown here is a separate research engine.</p><a href="#workspace">Try the case →</a></section>
 <section id="ready"><p class="badge">Handwriting collection</p><h2>Try the printable sheets</h2><p><a href="./Lumina_Handwriting_Sample_Sheets.pdf" download>Download two A4 sheets</a> · <a href="./Lumina_Handwriting_Labels.json" download>Download blank labels</a></p><small>The second page is for testing, not training.</small></section>
 </div></div></div>
-<footer><span>Educational preview only · No patient data · Build 2026.12.14.3</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
+<footer><span>Educational preview only · No patient data · Build 2026.12.14.4</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
 </main></body></html>
