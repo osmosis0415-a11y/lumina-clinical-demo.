@@ -2,14 +2,20 @@
 
 [Open the live preview](https://osmosis0415-a11y.github.io/lumina-clinical-demo./#capture)
 
-Use fictional documents only. Never enter patient information. This educational preview has no clinical backend or OCR integration.
+Use only non-sensitive printed English documents. Never enter patient information. This educational preview has no clinical backend.
 
 ## Try the workflow
 
-1. Choose **New case** and select **Try two sample pages**, or choose fictional JPEG, PNG or WebP files. **Take photo** requests a rear camera on compatible phones. Other browsers can show a file picker.
-2. Check the orientation and order, then select **Review images**. Assign a page type and mark each page reviewed.
+1. Choose **New case** and select **Try two sample pages**, or choose non-sensitive JPEG, PNG or WebP files. **Take photo** requests a rear camera on compatible phones. Other browsers can show a file picker.
+2. Check the orientation and order, then select **Review images**. Click **Read text on device** for each page you want transcribed. Check words and numbers against the original. Assign a page type and mark each page reviewed.
 3. Finish the review to see the ordered page list. The separate **Case review** tab uses a fixed fictional example. It never reads the captured pages.
 
 The app uses in-memory previews with a maximum long edge of 1600 pixels. It accepts up to 12 images of 12 MB each. Images are never uploaded by the app. Clearing the case or reloading discards them. The device camera may keep its own copy.
 
 GitHub Pages publishes the root of main. Increment the HTML build identifier for new releases and refresh the service worker cache version when updating the offline shell.
+
+## Recognition and correction memory
+
+The browser verifies and loads Tesseract.js 6.0.1, its 6.0.0 core and English data via jsDelivr on first use. Images and edits stay on the device. Photos of handwriting and complex layouts may be misread. This is separate from the clinical research benchmark.
+
+Correct a single word and choose **Remember**. Only approved English word pairs (3–32 letters) become suggestions for matching tokens. No model training, automatic replacements or numeric rules. Clear case removes images and transcripts. Reloading or choosing **Forget all** removes the dictionary. Export and import plain JSON to carry pairs between sessions. Never include identifying words. Files you download remain on your device.
