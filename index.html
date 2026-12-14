@@ -33,12 +33,81 @@ table{width:100%;border-collapse:collapse;margin:15px 0}td,th{text-align:right;p
 [hidden]{display:none!important}
 @media(max-width:740px){.grid{display:block}header div{flex-direction:column;align-items:start;padding-top:14px;gap:2px}nav a{padding:10px 3px}main{padding:22px 15px}section{padding:18px}.row{gap:6px;flex-wrap:wrap}footer{gap:10px}table{font-size:13px}}
 @media print{header,footer,.controls,#evidence,#ready,#intro,#update{display:none!important}.grid{display:block}body{background:white}}
+
+nav{gap:20px}nav a{white-space:nowrap}
+#capture{max-width:990px;margin:auto}
+#capture .row{flex-wrap:wrap}
+#capture button{min-height:44px}
+#capture .soft{background:#e4f4f0;color:#095e56}
+#capture .plain{background:none;color:#22615d;border:1px solid #c9d9db}
+#capture .danger{background:white;color:#a0382c}
+#capture .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#capture .tools button{flex:1 0 auto}
+#capture .hero{background:#103644;color:white;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:20px;overflow:hidden}
+.hero p{color:#c4e1df;font-size:16px;max-width:420px}.hero h1{max-width:410px;font-size:clamp(32px,4vw,46px)}
+#capture .hero button{background:#94ebcb;color:#0d373a;padding:13px 26px}
+.hero svg{width:100%;max-height:265px}
+#capture .badge{margin:0 0 8px}
+#capture .hero .badge{color:#94ebcb}
+#capture .lead{margin-bottom:18px}
+#capture .panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+#capture .well{background:#e8eff1;border-radius:12px;display:grid;place-items:center;padding:14px;min-height:240px;margin-bottom:14px}
+#capture canvas{max-width:100%;max-height:52vh;object-fit:contain;box-shadow:0 2px 8px #14313b25;background:white}
+#capture #strip{display:flex;gap:8px;overflow:auto;padding:5px 3px 10px}
+#strip button{min-width:46px;color:#244654;background:#eaf0f2}
+#strip button[aria-pressed=true]{background:#0b675f;color:white}
+#capture .wide{width:100%;margin-top:12px}
+#capture .hint{color:#506872;font-size:14px;margin:10px 0}
+#capture .paper{background:#f2f8f7;padding:16px;border-radius:10px}
+#capture #notice{color:#884518;font-weight:600}
+#capture #notice:empty{margin:0}
+#capture select{font:inherit;min-height:44px;border:1px solid #b7cccf;border-radius:8px;padding:6px;background:white;color:inherit;max-width:100%}
+#capture ol{padding-left:22px}
+#capture li{padding:7px 0;border-bottom:1px solid #dde8e9}
+#capture dialog{max-width:min(420px,90vw);border:none;border-radius:16px;padding:23px;color:inherit}
+dialog::backdrop{background:#0b2839aa}
+@media(max-width:740px){nav{gap:15px;font-size:14px}#capture .panel,#capture .hero{grid-template-columns:1fr}#capture .hero svg{grid-row:1;max-height:135px}#capture .tools button{padding:10px;font-size:14px}#capture .well{min-height:165px}#capture canvas{max-height:38vh}header div{padding-inline:14px}}
+@media print{#capture{display:none!important}}
 </style>
 <script defer src="./demo.js"></script></head>
-<body data-build="2026.12.14.1">
-<header><div><strong><span class="mark" aria-hidden="true">✳</span>Lumina Clinical</strong><nav><a href="#workspace">Case review</a><a href="#development">Development</a></nav></div></header>
-<main><button id="update" hidden>New version available · Reload and clear review</button>
-<div id="workspace">
+<body data-build="2026.12.14.2">
+<header><div><strong><span class="mark" aria-hidden="true">✳</span>Lumina Clinical</strong><nav><a href="#capture">Capture</a><a href="#workspace">Case review</a><a href="#development">Development</a></nav></div></header>
+<main><button id="update" hidden>New version available · Reload and clear all pages</button>
+<div id="capture" hidden>
+<div id="begin">
+<section class="hero"><div><p class="badge">Document capture · Preview</p><h1>Start a new case</h1><p>Photograph fictional notes, put the pages in order and check each image before finishing.</p><button id="newCase">＋ New case</button></div>
+<svg viewBox="0 0 300 240" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="147" cy="120" r="111" fill="#194757"/>
+<g transform="rotate(12 150 120)"><rect x="96" y="30" width="135" height="182" rx="9" fill="#67b9ab"/></g>
+<g transform="rotate(-8 150 120)"><rect x="78" y="23" width="137" height="188" rx="9" fill="#f6faf8"/><path stroke="#207968" stroke-width="6" d="M99 51h19m-9-9v19M135 49h57"/><path stroke="#aac7cb" stroke-width="5" d="M98 80h95M98 94h68M98 136h95M98 150h80M98 164h65"/><path stroke="#235764" stroke-width="3" d="M96 114h25l7-9 9 17 10-30 9 22h38"/></g>
+<path stroke="#8ff2cf" stroke-width="4" d="M49 68V40h26m148 0h26v28M49 170v28h26m148 0h26v-28"/><path stroke="#55dcb8" stroke-width="3" d="M39 126h220"/>
+<circle cx="220" cy="183" r="28" fill="#94ebcb"/><path stroke="#10413d" stroke-width="5" d="M207 183l9 9 17-19"/></svg></section>
+<section><h2>Try a complete example</h2><p>See how two conflicting notes affect a sample discharge draft.</p><a href="#workspace">Open fictional case review →</a></section></div>
+<div id="session" hidden>
+<div class="row"><div class="badge" id="caseNumber"></div><button class="danger" id="discard">Clear case</button></div>
+<h1 id="stage" tabindex="-1">Capture documents</h1>
+<p class="lead" id="caption"></p>
+<p role="status" id="notice"></p>
+<div class="panel">
+<section id="viewer" hidden><div class="row"><h2 id="pageName"></h2><span class="badge" id="checked"></span></div>
+<div class="well" id="surface"></div><div id="strip" aria-label="Choose a page"></div>
+<div class="tools"><button class="plain" id="rotate">↻ Rotate</button><button class="plain" id="earlier">← Earlier</button><button class="plain" id="later">Later →</button><button class="danger" id="remove">Remove</button></div></section>
+<section id="addPane"><h2>Add pages</h2>
+<div class="tools"><button id="snap">Take photo</button><button class="soft" id="browse">Choose images</button></div>
+<input type="file" id="camera" capture="environment" accept="image/*" hidden>
+<input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp" hidden>
+<p class="hint">Use a phone camera or select files. Desktop browsers may open a file picker for both. Up to 12 JPEG, PNG or WebP images, 12 MB each.</p>
+<button id="sample" class="plain wide">Try two sample pages</button>
+<button class="wide" id="review" disabled>Review images →</button></section>
+<section id="checkPane" hidden><h2>Check this page</h2><p>Check the orientation, legibility and page order. Remove and retake any unclear pages.</p>
+<label>Page type <select id="kind"><option>Other note</option><option>Admission note</option><option>Progress note</option><option>Operation report</option><option>Lab report</option><option>Discharge note</option></select></label>
+<button id="approve" class="wide">Mark reviewed</button><button id="finish" class="wide" disabled>Finish review</button>
+<button id="back" class="plain wide">Back to capture</button></section>
+<section id="complete" hidden><h2>Reviewed pages</h2><ol id="order"></ol><p>No text was extracted. These pages stay separate from the fictional draft.</p><div class="tools"><button id="edit" class="plain">Review again</button><button id="another">New case</button></div></section>
+</div></div>
+<p class="paper"><strong>Fictional documents only.</strong> Never select patient records. Lumina keeps images in this tab’s memory. Clearing the case or reloading removes them from the app. Your camera may save its own copy.</p>
+<dialog id="confirmClear"><h2>Clear these pages?</h2><p>This removes all images and review decisions from this case.</p><div class="tools"><button class="plain" id="cancelClear">Cancel</button><button id="yesClear">Clear pages</button></div></dialog>
+</div><div id="workspace">
 <div id="intro"><div class="badge">Fictional case · OBG 001</div><h1>Discharge review</h1>
 <p class="lead">Compare the four source notes and resolve one conflict to create a sample draft. This preview uses fictional data only.</p></div>
 <div class="grid"><section id="evidence"><div class="row"><p class="badge">01 / Source notes</p><span class="pill">1 conflict</span></div><h2>Obstetric admission</h2>
@@ -57,7 +126,7 @@ table{width:100%;border-collapse:collapse;margin:15px 0}td,th{text-align:right;p
 </div>
 <div id="development" hidden>
 <div class="badge">B04 · In progress</div><h1>Development</h1>
-<p class="lead">Build 2026.12.14.1 · 14 December 2026</p>
+<p class="lead">Build 2026.12.14.2 · 14 December 2026</p>
 <div class="grid"><section><p class="badge">OCR experiment · Run 4</p><h2>Should a second reading replace the first?</h2>
 <p>Across 57 synthetic pages, automatic replacement lost 73 correct rows and added 73 numerical errors.</p>
 <table><thead><tr><th>Measure</th><th>Primary</th><th>Replacement</th></tr></thead><tbody>
@@ -66,8 +135,8 @@ table{width:100%;border-collapse:collapse;margin:15px 0}td,th{text-align:right;p
 <tr><th>Numerical errors</th><td>47</td><td>120</td></tr></tbody></table>
 <p>The next test will check whether flagging disagreements helps a reviewer catch errors. Keep automatic replacement off.</p>
 <a href="https://github.com/osmosis0415-a11y/lumina-clinical-core/actions/runs/49212213507">View benchmark report ↗</a></section>
-<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p>Photo capture, OCR and patient records are unavailable in this preview.</p><a href="#workspace">Try the case →</a></section>
+<div><section><p class="badge">Available now</p><h2>Fictional case review</h2><p>Compare sources, choose how to handle a conflict, print the resulting draft and reset the case.</p><p><a href="#capture">Capture fictional documents</a>, reorder pages and review images locally. OCR and patient records remain unavailable.</p><a href="#workspace">Try the case →</a></section>
 <section id="ready"><p class="badge">Handwriting collection</p><h2>Try the printable sheets</h2><p><a href="./Lumina_Handwriting_Sample_Sheets.pdf" download>Download two A4 sheets</a> · <a href="./Lumina_Handwriting_Labels.json" download>Download blank labels</a></p><small>The second page is for testing, not training.</small></section>
 </div></div></div>
-<footer><span>Educational preview only · No patient data · Build 2026.12.14.1</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
+<footer><span>Educational preview only · No patient data · Build 2026.12.14.2</span><a href="https://github.com/osmosis0415-a11y/lumina-clinical-demo./commits/main/">View recent changes ↗</a></footer>
 </main></body></html>
